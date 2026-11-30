@@ -119,3 +119,5 @@ with tab_v4:
     fig_scatter.add_vline(x=df_merge["Kemiskinan_P0"].mean(), line_dash="dash", line_color="blue", annotation_text="Rata-rata P0")
     fig_scatter.update_layout(height=550, xaxis_title="Persentase Penduduk Miskin P0 (%)", yaxis_title="Gini Ratio")
     st.plotly_chart(fig_scatter, use_container_width=True)
+
+st.info("Provinsi di kuadran kanan atas memiliki tingkat kemiskinan (P0) sekaligus ketimpangan (Gini Ratio) di atas rata-rata nasional sehingga memerlukan prioritas intervensi ganda.")
