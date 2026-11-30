@@ -12,28 +12,10 @@ st.caption("Pengelolaan data terintegrasi: Tingkat Pengangguran Terbuka (TPT), P
 
 @st.cache_data
 def get_default_datasets():
-    df_tpt = pd.DataFrame({
-        "Kelompok_Umur": [
-            "15-19", "20-24", "25-29", "30-34", "35-39",
-            "40-44", "45-49", "50-54", "55-59", "60+"
-        ],
-        "2022_Agustus": [29.08, 17.02, 7.13, 3.84, 2.61, 2.15, 2.04, 1.98, 1.85, 1.42],
-        "2023_Agustus": [28.91, 16.82, 6.89, 3.52, 2.40, 1.96, 1.84, 1.76, 1.65, 1.28],
-        "2024_Agustus": [27.32, 15.34, 6.45, 3.28, 2.18, 1.81, 1.70, 1.62, 1.51, 1.15]
-    })
-
-    df_p0 = pd.DataFrame({
-        "Provinsi": [
-            "Aceh", "Sumatera Utara", "Sumatera Barat", "Riau", "Jambi",
-            "Sumatera Selatan", "Bengkulu", "Lampung", "DKI Jakarta", "Jawa Barat",
-            "Jawa Tengah", "DI Yogyakarta", "Jawa Timur", "Banten", "Bali",
-            "Nusa Tenggara Barat", "Nusa Tenggara Timur", "Kalimantan Barat",
-            "Sulawesi Selatan", "Papua"
-        ],
-        "Perkotaan_2024": [9.45, 7.62, 4.68, 5.71, 8.85, 9.88, 13.12, 7.89, 4.30, 6.95, 9.21, 10.15, 7.12, 5.42, 3.55, 13.45, 8.75, 4.52, 4.85, 5.12],
-        "Perdesaan_2024": [16.82, 8.45, 7.15, 7.42, 6.48, 12.15, 14.05, 12.40, 0.00, 9.85, 11.95, 12.30, 13.45, 7.18, 5.10, 12.35, 23.15, 7.48, 10.65, 34.80],
-        "Total_2024": [14.23, 7.99, 5.97, 6.67, 7.10, 10.97, 13.56, 10.69, 4.30, 7.46, 10.47, 10.83, 9.79, 5.84, 4.00, 12.91, 19.48, 6.32, 8.06, 26.03]
-    })
+    df_tpt = pd.read_csv("bps_tpt_kelompok_umur.csv", sep=None, engine="python")
+    df_p0 = pd.read_csv("bps_kemiskinan_p0_provinsi.csv", sep=None, engine="python")
+    df_gini = pd.read_csv("bps_gini_ratio_provinsi.csv", sep=None, engine="python")
+    return df_tpt, df_p0, df_gini
 
     df_gini = pd.DataFrame({
         "Provinsi": [
