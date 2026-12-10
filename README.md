@@ -7,4 +7,4 @@ kami kelompok 1 dengan anggota:
 3. [Mohammad Alfa Reza 021002405021](https://github.com/streamlitg-cmd)
 4. [Diska Yolanda 021002405023](https://github.com/diskayolanda22-source)
 
-link streamlit kelompok kami bisa dilihat di [https://cicak-salto-01.streamlit.app/]
+link streamlit kelompok kami bisa dilihat di [cicak salto](https://cicak-salto-01.streamlit.app/)
