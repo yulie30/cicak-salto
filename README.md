@@ -24,10 +24,10 @@ Materi simulasi kerja kelompok **Praktikum Big Data (ELA6105)** — Eksplorasi I
 
 | No | Foto PP | Nama Lengkap & GitHub | NIM | Karakter & Peran | Instagram (IG) | Cita-Cita |
 | :---: | :---: | :--- | :---: | :--- | :---: | :--- |
-| **1** | <img src="assets/foto_yuliyanti.jpeg" width="80" height="80" alt="Yuliyanti"/> | **[Yuliyanti](https://github.com/yulie30)** | `021002405012` | 👓 **Mei Mei**<br>Visualisasi & Analisis (`page3.py`) | [@yuliyanti](https://instagram.com/) | Ekonom & Data Analyst Profesional |
-| **2** | <img src="assets/foto_ari.jpeg" width="80" height="80" alt="Muhamad Ari Fahriyansyah"/> | **[Muhamad Ari Fahriyansyah](https://github.com/arimulki0-cmd)** | `021002405013` | 🎀 **Ehsan**<br>Arsitektur Utama & Profil (`app.py`, `page4.py`) | [@arifahriyansyah](https://instagram.com/) | Ekonom Kebijakan Publik & Data Scientist |
-| **3** | <img src="assets/foto_alfa.jpeg" width="80" height="80" alt="Mohammad Alfa Reza"/> | **[Mohammad Alfa Reza](https://github.com/streamlitg-cmd)** | `021002405021` | ⚡ **Fizi**<br>Manajemen Dataset & API (`page2.py`) | [@alfareza](https://instagram.com/) | Analis Keuangan & Konsultan Ekonomi |
-| **4** | <img src="assets/foto_diska.jpeg" width="80" height="80" alt="Diska Yolanda"/> | **[Diska Yolanda](https://github.com/diskayolanda22-source)** | `021002405023` | 🌸 **Susanti**<br>Beranda, Video Intro & KPI (`page1.py`) | [@diskayolanda](https://instagram.com/) | Ekonom Pembangunan & Perencana Strategis |
+| **1** | <img src="assets/foto_yuliyanti.jpeg" width="80" height="80" alt="Yuliyanti"/> | **[Yuliyanti](https://github.com/yulie30)** | `021002405012` | 👓 **Mei Mei**<br>Visualisasi & Analisis (`page3.py`) | [@yly_lie30](https://instagram.com/) | Ekonom & Data Analyst Profesional |
+| **2** | <img src="assets/foto_ari.jpeg" width="80" height="80" alt="Muhamad Ari Fahriyansyah"/> | **[Muhamad Ari Fahriyansyah](https://github.com/arimulki0-cmd)** | `021002405013` | 🎀 **Ehsan**<br>Arsitektur Utama & Profil (`app.py`, `page4.py`) | [@ary94463](https://instagram.com/) | Ekonom Kebijakan Publik & Data Scientist |
+| **3** | <img src="assets/foto_alfa.jpeg" width="80" height="80" alt="Mohammad Alfa Reza"/> | **[Mohammad Alfa Reza](https://github.com/streamlitg-cmd)** | `021002405021` | ⚡ **Fizi**<br>Manajemen Dataset & API (`page2.py`) | [@malfa.reza](https://instagram.com/) | Analis Keuangan & Konsultan Ekonomi |
+| **4** | <img src="assets/foto_diska.jpeg" width="80" height="80" alt="Diska Yolanda"/> | **[Diska Yolanda](https://github.com/diskayolanda22-source)** | `021002405023` | 🌸 **Susanti**<br>Beranda, Video Intro & KPI (`page1.py`) | [@diska.yolanda_](https://instagram.com/) | Ekonom Pembangunan & Perencana Strategis |
 
 > *Catatan: Ganti tautan `@username` pada kolom Instagram sesuai akun IG masing-masing anggota jika diperlukan.*
 
