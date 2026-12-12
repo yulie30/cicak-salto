@@ -1,9 +1,8 @@
 #! /usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Halaman 2: Manajemen Dataset BPS, Sumber Data, Foto Step-by-Step & Auto-Update Tahunan
+Halaman 2: Dataset BPS, Sumber Data, Foto Step-by-Step & Auto-Update Tahunan
 """
-import os
 import streamlit as st
 import pandas as pd
 from utils_bps import (
@@ -11,7 +10,8 @@ from utils_bps import (
     detect_years,
     save_updated_dataset,
     fetch_bps_webapi,
-    render_character_sticker
+    render_character_sticker,
+    find_asset_file
 )
 
 st.title("📊 Dataset Statistik BPS, Sumber & Metodologi Data")
@@ -19,7 +19,7 @@ st.caption("Pengelolaan data terintegrasi otomatis setiap tahun, dokumentasi sum
 
 render_character_sticker(
     "doraemon",
-    "Semua sumber data resmi BPS, foto langkah pengambilan data, dan tombol update tahunan ada di sini!",
+    "Sumber data resmi BPS, 5 foto langkah pengambilan data, dan tombol update tahunan ada di sini!",
     compact=True
 )
 
@@ -37,7 +37,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 with tab1:
     st.subheader("Tabel Tingkat Pengangguran Terbuka (TPT) Menurut Kelompok Umur (%)")
     years_tpt = detect_years(df_tpt)
-    latest_tpt = years_tpt[-1] if years_tpt else "2025"
+    latest_tpt = years_tpt[-1] if years_tpt else "2024"
     col_latest_tpt = f"{latest_tpt}_Agustus"
 
     col_a, col_b = st.columns([3, 1])
@@ -94,16 +94,15 @@ with tab3:
 with tab4:
     st.subheader("🔄 Sistem Pembaruan Data BPS Tahunan (Otomatis & Real-Time)")
     st.info(
-        "Dashboard ini dirancang dengan **Deteksi Tahun Dinamis**. Setiap kali data BPS tahun terbaru "
-        "(misalnya 2026, 2027, dst.) ditambahkan di bawah ini, seluruh grafik di Halaman 3 dan ringkasan di Halaman 1 "
-        "akan **otomatis menampilkan tahun terbaru** tanpa perlu mengubah kode program!"
+        "Dashboard ini dilengkapi **Deteksi Tahun Dinamis**. Setiap kali data BPS tahun baru "
+        "(misalnya 2025, 2026, dst.) ditambahkan di bawah ini, seluruh grafik di Halaman 3 dan KPI di Halaman 1 "
+        "otomatis menampilkan tahun terbaru tanpa mengubah kodingan!"
     )
 
     col_up1, col_up2 = st.columns(2)
     with col_up1:
         with st.container(border=True):
             st.markdown("#### 📤 Metode 1: Upload File CSV/Excel Rilis Tahunan BPS")
-            st.caption("Unggah file terbaru dari portal BPS untuk menggabungkan (merge) atau memperbarui dataset utama.")
             target_ds = st.selectbox(
                 "Pilih Dataset yang Akan Di-update:",
                 options=["TPT", "P0", "GINI"],
@@ -139,7 +138,7 @@ with tab4:
                             df_final = df_new
 
                         saved_path = save_updated_dataset(target_ds, df_final)
-                        st.success(f"✅ Berhasil memperbarui **{saved_path}**! Silakan cek grafik terbaru di menu Visualisasi.")
+                        st.success(f"✅ Berhasil memperbarui **{saved_path}**! Cek grafik terbaru di Halaman 3.")
                         st.balloons()
                 except Exception as e:
                     st.error(f"Gagal memproses file: {e}")
@@ -181,21 +180,21 @@ with tab5:
             "Nama Dataset": "Tingkat Pengangguran Terbuka (TPT) Menurut Kelompok Umur",
             "Sumber Survei BPS": "Survei Angkatan Kerja Nasional (Sakernas) - Periode Agustus",
             "Instansi Penerbit": "Badan Pusat Statistik (BPS) RI",
-            "Tautan Resmi": "https://www.bps.go.id (Subjek: Tenaga Kerja)"
+            "Portal Resmi": "https://www.bps.go.id (Subjek: Tenaga Kerja)"
         },
         {
             "No": 2,
             "Nama Dataset": "Persentase Penduduk Miskin (P0) Menurut Provinsi dan Daerah",
             "Sumber Survei BPS": "Survei Sosial Ekonomi Nasional (Susenas)",
             "Instansi Penerbit": "Badan Pusat Statistik (BPS) RI",
-            "Tautan Resmi": "https://www.bps.go.id (Subjek: Kemiskinan & Ketimpangan)"
+            "Portal Resmi": "https://www.bps.go.id (Subjek: Kemiskinan & Ketimpangan)"
         },
         {
             "No": 3,
             "Nama Dataset": "Gini Ratio Menurut Provinsi dan Daerah",
             "Sumber Survei BPS": "Survei Sosial Ekonomi Nasional (Susenas)",
             "Instansi Penerbit": "Badan Pusat Statistik (BPS) RI",
-            "Tautan Resmi": "https://www.bps.go.id (Subjek: Kemiskinan & Ketimpangan)"
+            "Portal Resmi": "https://www.bps.go.id (Subjek: Kemiskinan & Ketimpangan)"
         }
     ])
     st.dataframe(df_sumber, use_container_width=True, hide_index=True)
@@ -203,43 +202,40 @@ with tab5:
     st.markdown("---")
     st.subheader("🧭 2. Cara Pengambilan Data dari Portal BPS")
     st.markdown("""
-    1. **Langkah 1 — Mengakses Portal Resmi BPS:** Buka laman resmi Badan Pusat Statistik di [https://www.bps.go.id](https://www.bps.go.id) melalui browser.
+    1. **Langkah 1 — Mengakses Portal Resmi BPS:** Buka laman resmi Badan Pusat Statistik di [https://www.bps.go.id](https://www.bps.go.id).
     2. **Langkah 2 — Memilih Kategori & Subjek Statistik:** Masuk ke menu **Statistik** → pilih subjek **Tenaga Kerja** (untuk data TPT Kelompok Umur) serta subjek **Kemiskinan dan Ketimpangan** (untuk data Persentase Penduduk Miskin P0 dan Gini Ratio).
-    3. **Langkah 3 — Mengatur Filter Tahun & Wilayah Provinsi:** Pada tabel dinamis BPS, pilih cakupan **Seluruh Provinsi (34/38 Provinsi)**, klasifikasi wilayah (**Perkotaan, Perdesaan, Total**), serta rentang tahun survei (**2022–2025+**).
+    3. **Langkah 3 — Mengatur Filter Tahun & Wilayah Provinsi:** Pada tabel dinamis BPS, pilih cakupan **Seluruh Provinsi**, klasifikasi wilayah (**Perkotaan, Perdesaan, Total**), serta rentang tahun survei.
     4. **Langkah 4 — Mengunduh Dataset Mentah (.xlsx / .csv):** Klik tombol **Download / Export** pada tabel BPS untuk menyimpan data mentah dalam format Excel (`.xlsx`) atau CSV (`.csv`).
-    5. **Langkah 5 — Data Cleaning & Integrasi ke Python / Streamlit:** Membersihkan baris header kosong, menyeragamkan nama kolom tahun (`2024_Agustus`, `Total_2025`, dll.) menggunakan `pandas` di JupyterLab, lalu menyimpannya sebagai file `.csv` siap pakai di Streamlit.
+    5. **Langkah 5 — Data Cleaning & Integrasi ke Python / Streamlit:** Membersihkan baris header kosong, menyeragamkan nama kolom tahun (`2024_Agustus`, `Total_2024`, dll.) menggunakan `pandas` di JupyterLab, lalu menyimpannya ke file `.csv` untuk dibaca Streamlit.
     """)
 
     st.markdown("---")
     st.subheader("📸 3. Dokumentasi Foto Step-by-Step Pengambilan Data")
-    st.caption("Simpan tangkapan layar (*screenshot*) di folder `assets/` dengan nama `step1_bps.png` s.d. `step5_bps.png`, atau unggah langsung di bawah ini:")
 
     steps_info = [
-        ("Step 1: Membuka Portal Resmi BPS (bps.go.id)", "assets/step1_bps.png", "Tampilan halaman utama website Badan Pusat Statistik (BPS) Indonesia."),
-        ("Step 2: Memilih Subjek Tenaga Kerja & Kemiskinan", "assets/step2_bps.png", "Navigasi menu Statistik menuju subjek Sakernas (TPT) dan Susenas (P0 & Gini Ratio)."),
-        ("Step 3: Filter Tahun & Wilayah Provinsi", "assets/step3_bps.png", "Pemilihan variabel kelompok umur, provinsi, perkotaan/perdesaan, serta tahun publikasi."),
-        ("Step 4: Mengunduh Dataset (.xlsx / .csv)", "assets/step4_bps.png", "Proses ekspor/download tabel statistik resmi dari website BPS."),
-        ("Step 5: Data Cleaning & Integrasi JupyterLab", "assets/step5_bps.png", "Proses pembersihan data menggunakan Python Pandas di JupyterLab sebelum masuk Streamlit.")
+        ("Step 1: Membuka Portal Resmi BPS (bps.go.id)", "step1", "Tampilan halaman utama website Badan Pusat Statistik (BPS) Indonesia."),
+        ("Step 2: Memilih Subjek Tenaga Kerja & Kemiskinan", "step2", "Navigasi menu Statistik menuju subjek Sakernas (TPT) dan Susenas (P0 & Gini Ratio)."),
+        ("Step 3: Filter Tahun & Wilayah Provinsi", "step3", "Pemilihan variabel kelompok umur, provinsi, perkotaan/perdesaan, serta tahun publikasi."),
+        ("Step 4: Mengunduh Dataset (.xlsx / .csv)", "step4", "Proses ekspor/download tabel statistik resmi dari website BPS."),
+        ("Step 5: Data Cleaning & Integrasi JupyterLab", "step5", "Proses pembersihan data menggunakan Python Pandas di JupyterLab sebelum masuk Streamlit.")
     ]
 
-    for idx, (judul, img_path, deskripsi) in enumerate(steps_info, start=1):
+    for idx, (judul, kw, deskripsi) in enumerate(steps_info, start=1):
         with st.container(border=True):
-            c_txt, c_img = st.columns([1.2, 1.8])
+            c_txt, c_img = st.columns([1.15, 1.85])
             with c_txt:
                 st.markdown(f"#### 🖼️ {judul}")
                 st.write(deskripsi)
                 up_step = st.file_uploader(
-                    f"Unggah Foto {judul} (Opsional)",
+                    f"Ganti Foto Step {idx} (Opsional)",
                     type=["png", "jpg", "jpeg"],
                     key=f"upload_step_{idx}"
                 )
             with c_img:
-                alt_jpg = img_path.replace(".png", ".jpg")
+                found_img = find_asset_file(kw, (".jpeg", ".jpg", ".png", ".webp"))
                 if up_step is not None:
                     st.image(up_step, caption=judul, use_container_width=True)
-                elif os.path.exists(img_path):
-                    st.image(img_path, caption=judul, use_container_width=True)
-                elif os.path.exists(alt_jpg):
-                    st.image(alt_jpg, caption=judul, use_container_width=True)
+                elif found_img:
+                    st.image(found_img, caption=f"{judul} ({found_img})", use_container_width=True)
                 else:
-                    st.warning(f"📂 Belum ada file `{img_path}`. Silakan simpan screenshot ke folder `assets/` atau unggah melalui tombol di samping.")
+                    st.warning(f"📂 Belum ada foto untuk `{kw}` di folder `assets/`.")
